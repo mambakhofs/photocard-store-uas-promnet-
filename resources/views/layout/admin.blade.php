@@ -85,48 +85,23 @@
             <i class="bi bi-bell"></i>
             <span class="navbar-action-badge"></span>
           </button>
-          <div class="dropdown-menu dropdown-menu-end dropdown-menu-notification p-0"
-            aria-labelledby="btn-notifications">
-            <div class="notification-header">
-              <h6 class="notification-title">Notifications</h6>
-              <button class="btn-clear-all" type="button">Mark all read</button>
-            </div>
-            <div class="notification-list">
-              <!-- Sale Notification -->
-              <a href="#" class="notification-item">
-                <div class="notification-icon bg-success text-white">
-                  <i class="bi bi-wallet2"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">New sale received: <strong>$150.00</strong></p>
-                  <span class="notification-time">2 mins ago</span>
-                </div>
-                <span class="notification-unread-dot"></span>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+          <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
+          <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person"></i> Profil Saya</a></li>
+          <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="bi bi-house"></i> Lihat Website</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li>
+            <form action="{{ route('logout') }}" method="POST">
+              @csrf
+              <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                onclick="event.preventDefault(); this.closest('form').submit();">
+                <i class="bi bi-box-arrow-right"></i> Logout
               </a>
-              <!-- User Registration Notification -->
-              <a href="#" class="notification-item">
-                <div class="notification-icon bg-primary text-white">
-                  <i class="bi bi-person-plus-fill"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">New user registered: <strong>John Doe</strong></p>
-                  <span class="notification-time">1 hour ago</span>
-                </div>
-                <span class="notification-unread-dot"></span>
-              </a>
-              <!-- Low Stock Notification -->
-              <a href="#" class="notification-item">
-                <div class="notification-icon bg-warning text-dark">
-                  <i class="bi bi-box-seam-fill"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">Stock running low: <strong>Hoodie</strong></p>
-                  <span class="notification-time">3 hours ago</span>
-                </div>
-              </a>
-            </div>
-            <a href="#" class="notification-footer">View All Notifications</a>
-          </div>
+            </form>
+          </li>
+        </ul>
         </div>
 
         <!-- Profile Dropdown -->
@@ -134,7 +109,7 @@
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
             <img src="{{asset ('assetsAdmin/images/avatar.png')}}" alt="Profile Image" class="navbar-profile-img">
-            <span class="navbar-profile-name d-none d-md-inline">Administrator</span>
+            <span class="navbar-profile-name d-none d-md-inline">{{ Auth::user()->name }}</span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">

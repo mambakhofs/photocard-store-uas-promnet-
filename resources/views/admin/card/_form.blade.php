@@ -66,3 +66,16 @@
         @enderror
     </div>
 </div>
+ <div class="col-md-6">
+        <label for="gambar" class="form-label">Gambar</label>
+        <input type="file" id="gambar" name="gambar" accept="image/png,image/jpeg"
+               class="form-control @error('gambar') is-invalid @enderror">
+        @error('gambar')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+ 
+        @if ($card->exists)
+            <img src="{{ $card->gambar_url }}" alt="Gambar {{ $card->nama_member }}"
+                 class="img-thumbnail mt-2" style="max-height: 120px;">
+        @endif
+    </div>

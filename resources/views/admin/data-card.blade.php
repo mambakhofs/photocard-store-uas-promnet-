@@ -7,10 +7,18 @@
 @section('content')
     @include('admin._alert')
 
-    <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('admin.card.create') }}" class="btn-custom btn-custom-primary">
-            <i class="bi bi-plus-lg"></i> Tambah Card
-        </a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <form action="{{ route('admin.card.index') }}" method="GET" class="d-flex gap-2">
+        <input type="text" name="q" value="{{ request('q') }}"
+            class="form-control" placeholder="Cari nama card...">
+        <button type="submit" class="btn-custom btn-custom-primary">
+        <i class="bi bi-search"></i> Cari
+        </button>
+    </form>
+    
+    <a href="{{ route('admin.card.create') }}" class="btn-custom btn-custom-primary">
+        <i class="bi bi-plus-lg"></i> Tambah Card
+    </a>
     </div>
 
     <div class="table-card-custom">
@@ -33,7 +41,7 @@
                 <tbody>
                     @forelse ($card as $item)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $card->firstItem() + $loop->index }}</td>
                             <td>{{ $item->code }}</td>
                             <td class="table-product-name">{{ $item->nama_member }}</td>
                             <td>{{ $item->grup->nama_grup ?? '-' }}</td>
@@ -73,8 +81,6 @@
                                     </form>
 
                                 </div>
-                            </td>
-                        </tr>
                     @empty
                         <tr>
                             <td colspan="9" class="text-center">
@@ -85,5 +91,9 @@
                 </tbody>
             </table>
         </div>
+         <div class="mt-3 d-flex justify-content-center">
+            {{ $card->links() }}
+            </div>
+        </div>   
     </div>
 @endsection

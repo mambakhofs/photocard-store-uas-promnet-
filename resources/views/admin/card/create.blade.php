@@ -8,10 +8,7 @@
     <div class="text-start">
         @include('admin._alert')
 
-        <form action="{{ route('admin.card.store') }}"
-              method="POST"
-              enctype="multipart/form-data">
-
+        <form action="{{ route('admin.card.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             @include('admin.card._form')

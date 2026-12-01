@@ -16,7 +16,7 @@
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 80 }}">
                         <div class="blcard">
                             <div class="blimg">
-                                <img src="{{ asset('assetsUser/img/' . $item->gambar) }}" alt="{{ $item->nama_member }}" />
+                                <img src="{{ $item->gambar_url }}" class="img-fluid" alt="{{ $item->nama_member }}" />
                                 <div class="bldatebdg">
                                     @if ($item->stok > 0)
                                         <span class="bd">{{ $item->stok }}</span>

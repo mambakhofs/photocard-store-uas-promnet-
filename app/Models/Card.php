@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Card extends Model
 {
-    use HasFactory; // agar model dapat memakai CardFactory
+    use HasFactory;
 
     protected $table = 'card';
 
@@ -22,9 +22,19 @@ class Card extends Model
         'stok',
     ];
 
-    // Setiap card dimiliki oleh satu grup
     public function grup()
     {
         return $this->belongsTo(Grup::class);
+    }
+
+    public function getGambarUrlAttribute(): string
+    {
+        if (! $this->gambar) {
+            return asset('assetsUser/img/cards/Taeyong_shalala.png');
+        }
+
+        return str_starts_with($this->gambar, 'course/')
+            ? asset('assetsUser/img/' . $this->gambar)
+            : asset('storage/' . $this->gambar);
     }
 }

@@ -4,18 +4,23 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Card;
 use App\Models\Grup;
 
 class CardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Ambil semua card beserta grupnya, urut berdasarkan nama member
-        $card = Card::with('grup')->orderBy('nama_member')->get();
-
+        $card = Card::with('grup')
+            ->when($request->q, fn ($query, $cari) => $query->where('nama_member', 'like', "%{$cari}%"))
+            ->orderBy('nama_member')
+            ->paginate(10)
+            ->withQueryString();
+    
         return view('admin.data-card', compact('card'));
     }
+
     
     public function create()
     {
@@ -28,20 +33,24 @@ class CardController extends Controller
     public function store(Request $request)
     {
         $data = $this->validasi($request);
- 
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $request->file('gambar')->store('gambar', 'public');
+        }
+
         Card::create($data);
-    
+
         return redirect()->route('admin.card.index')
             ->with('success', 'Photocard berhasil ditambahkan.');
-
     }
+
     private function validasi(Request $request): array
     {
         return $request->validate([
             'grup_id'     => 'required|exists:grup,id',
             'code'        => 'required|string|max:50',
             'nama_member' => 'required|string|max:100',
-            'name_grup'   => 'required|string|max:100',
+            'nama_grup'   => 'required|string|max:100',
             'album_era'   => 'required|string|max:150',
             'harga'       => 'required|integer|min:0',
             'gambar'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -53,7 +62,7 @@ class CardController extends Controller
             'max'      => ':attribute melebihi batas yang diizinkan.',
             'min'      => ':attribute kurang dari batas yang diizinkan.',
             'image'    => ':attribute harus berupa file gambar.',
-            'mimes'    => 'Format :attribute harus jpg, jpeg atau png.',
+            'mimes'    => 'Format :attribute harus jpg, jpeg, png, atau webp.',
             'exists'   => ':attribute yang dipilih tidak valid.',
         ], [
             'grup_id'     => 'Grup',
@@ -66,6 +75,7 @@ class CardController extends Controller
             'stok'        => 'Stok',
         ]);
     }
+
     public function show(Card $card)
     {
         return view('admin.card.show', compact('card'));
@@ -74,26 +84,41 @@ class CardController extends Controller
     public function edit(Card $card)
     {
         $grup = Grup::orderBy('nama_grup')->get();
-    
+
         return view('admin.card.edit', compact('card', 'grup'));
     }
 
     public function update(Request $request, Card $card)
     {
         $data = $this->validasi($request);
-    
+
+        if ($request->hasFile('gambar')) {
+            $this->hapusGambar($card);
+
+            $data['gambar'] = $request->file('gambar')->store('gambar', 'public');
+        }
+
         $card->update($data);
-    
+
         return redirect()->route('admin.card.index')
             ->with('success', 'Data card berhasil diperbarui.');
     }
 
     public function destroy(Card $card)
     {
+        $this->hapusGambar($card);
+
         $card->delete();
-    
+
         return redirect()->route('admin.card.index')
             ->with('success', 'Card "' . $card->code . '" berhasil dihapus.');
     }
 
+    private function hapusGambar(Card $card): void
+    {
+        // Hanya hapus gambar hasil upload
+        if ($card->gambar && ! str_starts_with($card->gambar, 'course/')) {
+            Storage::disk('public')->delete($card->gambar);
+        }
+    }
 }

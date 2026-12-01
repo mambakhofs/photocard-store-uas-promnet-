@@ -6,6 +6,9 @@
 @section('content')
     <div class="text-start">
         <h4 class="mb-3">{{ $card->nama_member }}</h4>
+ 
+    <img src="{{ $card->gambar_url }}" alt="Gambar {{ $card->nama_member }}"
+        class="img-thumbnail mb-3" style="max-height: 220px;">
 
         <table class="table table-borderless" style="max-width: 560px;">
             <tr>
