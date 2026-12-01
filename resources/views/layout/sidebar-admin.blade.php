@@ -29,12 +29,11 @@
 
                 <!-- Data Photocard -->
                 <li class="sidebar-menu-item">
-                    <a href="{{ route('admin.data-card') }}"
-                       class="sidebar-menu-link {{ request()->routeIs('admin.data-card') ? 'active' : '' }}"
-                       id="menu-card"
-                       title="Data Photocard">
-                        <i class="bi bi-card"></i>
-                        <span>Data Photocard</span>
+                    <a href="{{ route('admin.card.index') }}"
+                    class="sidebar-menu-link {{ request()->routeIs('admin.card.*') ? 'active' : '' }}"
+                    id="menu-buku" title="Data Card">
+                        <i class="bi bi-book"></i>
+                        <span>Data Card</span>
                     </a>
                 </li>
             </ul>
