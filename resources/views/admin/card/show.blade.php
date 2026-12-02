@@ -35,6 +35,10 @@
                 <th>Stok</th>
                 <td>{{ $card->stok }}</td>
             </tr>
+             <tr>
+                <th>Supplier</th>
+                <td>{{ $card->supplier ?: '-' }}</td>
+            </tr>
             <tr>
                 <th>Status</th>
                 <td>

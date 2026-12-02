@@ -33,6 +33,7 @@
                         <th>Album / Era</th>
                         <th>Harga</th>
                         <th>Stok</th>
+                        <th>Supplier</th>
                         <th>Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -48,6 +49,7 @@
                             <td>{{ $item->album_era }}</td>
                             <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
                             <td>{{ $item->stok }}</td>
+                            <td>{{ $item->supplier ?: '-' }}</td>
                             <td>
                                 @if ($item->stok > 0)
                                     <span class="badge-table success">Tersedia</span>

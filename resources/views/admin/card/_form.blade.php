@@ -20,18 +20,18 @@
 
     <div class="row g-3 mb-4">
     <div class="col-md-6">
-        <label for="grup_id" class="form-label">Grup</label>
-        <select id="grup_id" name="grup_id"
-                class="form-select @error('grup_id') is-invalid @enderror">
+        <label for="nama_grup" class="form-label">Grup</label>
+        <select id="nama_grup" name="nama_grup"
+                class="form-select @error('nama_grup') is-invalid @enderror">
             <option value="">-- Pilih grup --</option>
             @foreach ($grup as $item)
                 <option value="{{ $item->id }}"
-                    @selected(old('grup_id', $card->grup_id) == $item->id)>
+                    @selected(old('nama_grup', $card->nama_grup) == $item->id)>
                     {{ $item->nama_grup }}
                 </option>
             @endforeach
         </select>
-        @error('grup_id')
+        @error('nama_grup')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
@@ -65,7 +65,22 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
-</div>
+    <div class="col-md-6">
+    <label for="supplier" class="form-label">Supplier</label>
+    <select id="supplier" name="supplier"
+            class="form-select @error('supplier') is-invalid @enderror">
+        <option value="">-- Pilih supplier --</option>
+        @foreach ($supplier as $item)
+            <option value="{{ $item }}"
+                @selected(old('supplier', $card->supplier ?? '') == $item)>
+                {{ $item }}
+            </option>
+        @endforeach
+        </select>
+        @error('supplier')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
  <div class="col-md-6">
         <label for="gambar" class="form-label">Gambar</label>
         <input type="file" id="gambar" name="gambar" accept="image/png,image/jpeg"

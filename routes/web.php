@@ -13,17 +13,16 @@ Route::get('/', [HomeController::class, 'beranda'])
     ->name('user.beranda');
 
 // Katalog photocard
-Route::get('/katalog-card', [HomeController::class, 'katalogCard'])
-    ->name('user.katalog-card');
+Route::get('/grup-card', [HomeController::class, 'grupCard'])
+    ->name('user.grup-card');
 
 // ===== PENGARAH SETELAH LOGIN / REGISTER ===== //
 Route::get('/dashboard', function () {
     if (Auth::user()->isAdmin()) {
         return redirect()->route('admin.dashboard');
     }
-
+ 
     return redirect()->route('user.beranda');
-
 })->middleware('auth')->name('dashboard');
 
 // ===== PROFIL (semua yang sudah login) ===== //
@@ -41,19 +40,11 @@ Route::middleware('auth')->group(function () {
 });
 
 // ===== POV ADMIN (wajib login DAN role admin) ===== //
-Route::prefix('admin')
-    ->name('admin.')
-    ->middleware(['auth', 'role:admin'])
-    ->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+ 
+    Route::resource('card', CardController::class);
+    Route::resource('grup', GrupController::class)->except('show');
+});
 
-        Route::get('/dashboard', [DashboardController::class, 'index'])
-            ->name('dashboard');
-
-        Route::resource('card', CardController::class);
-
-        Route::resource('grup', GrupController::class)->except('show');
-
-    });
-
-// ===== ROUTE LOGIN, REGISTER, LOGOUT, LUPA PASSWORD (dari Breeze) ===== //
 require __DIR__.'/auth.php';

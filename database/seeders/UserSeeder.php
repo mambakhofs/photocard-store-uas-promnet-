@@ -1,18 +1,28 @@
 <?php
  
 namespace Database\Seeders;
+ 
+use App\Models\User;
 use Illuminate\Database\Seeder;
  
-class DatabaseSeeder extends Seeder
+class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Urutannya penting grup harus ada sebelum card.
-        // UserSeeder tidak bergantung pada tabel lain, jadi boleh di awal.
-        $this->call([
-            UserSeeder::class,
-            GrupSeeder::class,
-            CardSeeder::class,
+        // Akun petugas (admin)
+        User::create([
+            'name'     => 'Admin Binggo',
+            'email'    => 'admin@binggo.test',
+            'password' => 'binggo123',   // otomatis di-hash oleh cast 'hashed' pada Model User
+            'role'     => 'admin',
+        ]);
+ 
+        // Akun user (user biasa)
+        User::create([
+            'name'     => 'Ryul',
+            'email'    => 'ryulnyul@email.com',
+            'password' => 'ryulnyul123',   // otomatis di-hash oleh cast 'hashed' pada Model User
+            'role'     => 'user',
         ]);
     }
 }

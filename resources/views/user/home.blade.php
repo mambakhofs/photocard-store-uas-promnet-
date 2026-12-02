@@ -301,7 +301,7 @@
          ============================================================ -->
       <div id="menuPop">
          <div class="mpbox">
-            <button class="mpclose" id="mpClose"><i class="fas fa-times"></i></button>
+            <button class="mpclose" id="mpClose"><i class="fas fa-plus"></i></button>
             <div class="mpimg"><img id="mpImg" src="" alt=""/></div>
             <div class="mpbody">
                <div id="mpCat"></div>

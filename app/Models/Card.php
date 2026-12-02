@@ -20,6 +20,7 @@ class Card extends Model
         'harga',
         'gambar',
         'stok',
+        'supplier',
     ];
 
     public function grup()

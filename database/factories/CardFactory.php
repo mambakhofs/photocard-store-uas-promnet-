@@ -23,6 +23,7 @@ class CardFactory extends Factory
             'harga' => fake()->numberBetween(50, 300) * 1000,
             'gambar' => 'card/' . fake()->numberBetween(1, 6) . '.png',
             'stok' => fake()->numberBetween(0, 15),
+            'supplier' => fake()->randomElement(['Ktown4u', 'Weverse Shop', 'Makestar', 'Withmuu', 'Soundwave']),
         ];
     }
 }
