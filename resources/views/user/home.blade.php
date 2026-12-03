@@ -120,177 +120,35 @@
                <button class="filtbtn" data-f="thai">THAI</button>
             </div>
             <div class="row g-4" id="mgrid">
+               @foreach($card as $cards)
                <!-- CARD 1: NCT -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="burgers" data-aos="fade-up">
                   <div class="mcard"
                      data-img="{{asset ('assetUser/img/cards/Taeyong_Shalala.jpg')}}"
-                     data-title="NCT"
-                     data-cat="Burgers"
-                     data-price="$14.99" data-old="$18.99"
-                     data-rating="4.9" data-reviews="128"
-                     data-cal="620" data-time="12">
+                     data-title="NCT">
                      <div class="mimg">
-                        <img src="{{asset('assetsUser/img/cards/Taeyong_Shalala.jpg')}}" alt="Taeyong"/>
+                        <img src="{{$cards->gambar_url}}" alt="{{$cards->nama_member}}"/>
                         <div class="mbdg hot"><i class="fas fa-star"></i> Hot</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
                      <div class="mbody">
-                        <div class="mcat">NCT</div>
-                        <div class="mtit">Taeyong Shalala </div>
+                        <div class="mcat">{{$cards -> nama_grup}}</div>
+                        <div class="mtit">{{$cards -> nama_member}}</div>
                         <div class="mfoot">
                            <div>
-                              <div class="mprice">$14.99 <small>$18.99</small></div>
+                              <div class="mprice">Rp {{$cards -> harga}}</div>
                               <div class="mstars"><i class="fas fa-star"></i> <span style="color:#bbb;font-size:.7rem;">(128)</span></div>
                            </div>
-                           <button class="madd" title="View Details"><i class="fas fa-plus"></i></button>
+                           <a href="{{url('card_details', $cards->id)}}" class="madd" title="View Details">
+                              <i class="fas fa-plus"></i>
+                           </a>
                         </div>
                      </div>
                   </div>
                </div>
-               <!-- CARD 2: LNGSHOT -->
-               <div class="col-sm-6 col-lg-4 mwrap" data-c="pizza" data-aos="fade-up" data-aos-delay="80">
-                  <div class="mcard"
-                     data-img="img/menu/2.jpg"
-                     data-title="Margherita Royale"
-                     data-cat="Pizza"
-                     data-price="$19.99" data-old="$24.99"
-                     data-rating="4.8" data-reviews="95"
-                     data-cal="480" data-time="18"
-                     data-desc="San Marzano tomatoes, fresh buffalo mozzarella, fragrant basil leaves, drizzled with Italian truffle oil on a hand-stretched sourdough base."
-                     data-tags="Vegetarian,New,Italian">
-                     <div class="mimg">
-                        <img src="{{asset ('assetsUser/img/cards/ryul.jpg')}}" alt="Pizza"/>
-                        <div class="mbdg new"><i class="fas fa-star"></i> New</div>
-                        <div class="mhrt"><i class="far fa-heart"></i></div>
-                     </div>
-                     <div class="mbody">
-                        <div class="mcat">LNGSHOT</div>
-                        <div class="mtit">KIM RYUL</div>
-                        <div class="mfoot">
-                           <div>
-                              <div class="mprice">$19.99 <small>$24.99</small></div>
-                              <div class="mstars"><i class="fas fa-star"></i> <span style="color:#bbb;font-size:.7rem;">(95)</span></div>
-                           </div>
-                           <button class="madd" title="View Details"><i class="fas fa-plus"></i></button>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <!-- CARD 3: NCT -->
-               <div class="col-sm-6 col-lg-4 mwrap" data-c="chicken" data-aos="fade-up" data-aos-delay="160">
-                  <div class="mcard"
-                     data-img="img/menu/3.jpg"
-                     data-title="Nashville Hot Chicken"
-                     data-cat="Chicken"
-                     data-price="$12.99" data-old="$16.99"
-                     data-rating="5.0" data-reviews="210"
-                     data-cal="710" data-time="15"
-                     data-desc="Extra-crispy fried chicken tossed in our signature fiery Nashville spice blend, served with honey drizzle and house pickles on a toasted brioche bun."
-                     data-tags="Spicy,Bestseller,Crispy">
-                     <div class="mimg">
-                        <img src="{{asset('assetsUser/img/cards/jaehyun_j.jpg')}}" alt="Chicken"/>
-                        <div class="mbdg"><i class="fas fa-star"></i> Best Seller</div>
-                        <div class="mhrt"><i class="far fa-heart"></i></div>
-                     </div>
-                     <div class="mbody">
-                        <div class="mcat">NCT</div>
-                        <div class="mtit">Jaehyun J</div>
-                        <div class="mfoot">
-                           <div>
-                              <div class="mprice">$12.99 <small>$16.99</small></div>
-                              <div class="mstars"><i class="fas fa-star"></i> <span style="color:#bbb;font-size:.7rem;">(210)</span></div>
-                           </div>
-                           <button class="madd" title="View Details"><i class="fas fa-plus"></i></button>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <!-- CARD 4: ANIME GOJO-->
-               <div class="col-sm-6 col-lg-4 mwrap" data-c="wraps" data-aos="fade-up">
-                  <div class="mcard"
-                     data-img="img/menu/4.jpg"
-                     data-title="Loaded Fajita Wrap"
-                     data-cat="Wraps"
-                     data-price="$10.99" data-old=""
-                     data-rating="4.5" data-reviews="74"
-                     data-cal="520" data-time="10"
-                     data-desc="Grilled chicken strips, saut�ed bell peppers and onions, sour cream, fresh guacamole and salsa wrapped in a warm flour tortilla with melted cheddar."
-                     data-tags="Grilled,Fresh,Mexican">
-                     <div class="mimg">
-                        <img src="{{asset('assetsUser/img/cards/Satoru_Gojo.jpg')}}" alt="Wrap"/>
-                        <div class="mhrt"><i class="far fa-heart"></i></div>
-                     </div>
-                     <div class="mbody">
-                        <div class="mcat">ANIME</div>
-                        <div class="mtit">Satoru Gojo</div>
-                        <div class="mfoot">
-                           <div>
-                              <div class="mprice">$10.99</div>
-                              <div class="mstars"><i class="fas fa-star"></i> <span style="color:#bbb;font-size:.7rem;">(74)</span></div>
-                           </div>
-                           <button class="madd" title="View Details"><i class="fas fa-plus"></i></button>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <!-- CARD 5: ANIME GETO -->
-               <div class="col-sm-6 col-lg-4 mwrap" data-c="desserts" data-aos="fade-up" data-aos-delay="80">
-                  <div class="mcard"
-                     data-img="img/menu/5.jpg"
-                     data-title="Nutella Lava Cake"
-                     data-cat="Desserts"
-                     data-price="$8.99" data-old="$11.99"
-                     data-rating="4.9" data-reviews="56"
-                     data-cal="390" data-time="8"
-                     data-desc="Warm molten chocolate cake with a gooey Nutella center, served alongside Madagascar vanilla bean ice cream with salted caramel drizzle and fresh berries."
-                     data-tags="Sweet,New,Chocolate">
-                     <div class="mimg">
-                        <img src="{{asset('assetsUser/img/cards/Suguru_Geto.jpg')}}" alt="Lava Cake"/>
-                        <div class="mbdg new"><i class="fas fa-star"></i> New</div>
-                        <div class="mhrt"><i class="far fa-heart"></i></div>
-                     </div>
-                     <div class="mbody">
-                        <div class="mcat">ANIME</div>
-                        <div class="mtit">Suguru Geto</div>
-                        <div class="mfoot">
-                           <div>
-                              <div class="mprice">$8.99 <small>$11.99</small></div>
-                              <div class="mstars"><i class="fas fa-star"></i> <span style="color:#bbb;font-size:.7rem;">(56)</span></div>
-                           </div>
-                           <button class="madd" title="View Details"><i class="fas fa-plus"></i></button>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <!-- CARD 6: Pasta -->
-               <div class="col-sm-6 col-lg-4 mwrap" data-c="pasta" data-aos="fade-up" data-aos-delay="160">
-                  <div class="mcard"
-                     data-img="img/menu/6.jpg"
-                     data-title="Truffle Mushroom Pasta"
-                     data-cat="Pasta"
-                     data-price="$16.99" data-old=""
-                     data-rating="4.9" data-reviews="88"
-                     data-cal="560" data-time="20"
-                     data-desc="Al dente tagliatelle tossed with mixed wild mushrooms, freshly shaved black truffle, aged parmesan, fresh thyme and a touch of cream in garlic butter."
-                     data-tags="Vegetarian,Chef's Pick,Italian">
-                     <div class="mimg">
-                        <img src="{{asset('assetsUser/img/cards/nyul.jpg')}}" alt="Pasta"/>
-                        <div class="mbdg hot">Cust's Pick</div>
-                        <div class="mhrt"><i class="far fa-heart"></i></div>
-                     </div>
-                     <div class="mbody">
-                        <div class="mcat">LNGSHOT</div>
-                        <div class="mtit">Kwon Ohyul</div>
-                        <div class="mfoot">
-                           <div>
-                              <div class="mprice">$16.99</div>
-                              <div class="mstars"><i class="fas fa-star"></i> <span style="color:#bbb;font-size:.7rem;">(88)</span></div>
-                           </div>
-                           <button class="madd" title="View Details"><i class="fas fa-plus"></i></button>
-                        </div>
-                     </div>
-                  </div>
-               </div>
+               @endforeach
+
+               {{ $card->links('pagination::bootstrap-5') }}
             </div>
             <!-- end #mgrid -->
             <div class="text-center mt-5"><a href="#" class="btn-red"><i class="fas fa-th-large"></i>View Full Menu</a></div>
@@ -314,10 +172,10 @@
                   <button class="mpqbtn" id="mpMinus">-</button>
                   <span class="mpqnum" id="mpQnum">1</span>
                   <button class="mpqbtn" id="mpPlus">+</button>
-                  <span style="font-size:.82rem;color:#aaa;margin-left:9px;">portion</span>
+                  <span style="font-size:.82rem;color:#aaa;margin-left:9px;">card</span>
                </div>
                <div class="mptags" id="mpTags"></div>
-               <button class="mpaddcart" id="mpAddCart"><i class="fas fa-shopping-cart"></i>Add to Cart</button>
+               <button class="mpaddcart" id="mpAddCart" @guest data-login-url="{{ route('login') }}" @endguest><i class="fas fa-shopping-cart"></i>Add to Cart</button>
             </div>
          </div>
     </div>

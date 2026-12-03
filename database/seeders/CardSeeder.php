@@ -21,8 +21,9 @@ class CardSeeder extends Seeder
             'nama_grup' => 'NCT 127',
             'album_era' => 'Fact Check',
             'harga' => 150000,
-            'gambar' => 'card/1.png',
+            'gambar' => 'cards/1.png',
             'stok' => 7,
+            'supplier' => 'Soundwave',
         ]);
 
         Card::create([
@@ -32,8 +33,9 @@ class CardSeeder extends Seeder
             'nama_grup' => 'NCT 127',
             'album_era' => '2 Baddies',
             'harga' => 180000,
-            'gambar' => 'card/2.png',
+            'gambar' => 'cards/2.jpg',
             'stok' => 4,
+            'supplier' => 'Ktown4u',
         ]);
 
         Card::create([
@@ -43,8 +45,9 @@ class CardSeeder extends Seeder
             'nama_grup' => 'LNGSHOT',
             'album_era' => 'SWISH',
             'harga' => 289000,
-            'gambar' => 'card/3.png',
+            'gambar' => 'cards/3.jpg',
             'stok' => 0,
+            'supplier' => 'Weverse Shop',
         ]);
 
         // 2) Data dummy: 12 card acak dibuat oleh CardFactory

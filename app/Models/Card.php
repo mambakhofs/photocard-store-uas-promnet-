@@ -31,7 +31,7 @@ class Card extends Model
     public function getGambarUrlAttribute(): string
     {
         if (! $this->gambar) {
-            return asset('assetsUser/img/cards/Taeyong_shalala.png');
+            return asset('assetsUser/img/cards/1.jpg');
         }
 
         return str_starts_with($this->gambar, 'course/')

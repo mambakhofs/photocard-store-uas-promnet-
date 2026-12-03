@@ -260,8 +260,17 @@ document.getElementById('mpMinus').addEventListener('click', function() {
 
 // Add to cart button
 document.getElementById('mpAddCart').addEventListener('click', function() {
-    var cnt = parseInt(document.getElementById('cartCount').textContent) + mpQty;
-    document.getElementById('cartCount').textContent = cnt;
+    var loginUrl = this.getAttribute('data-login-url');
+    if (loginUrl) {
+        window.location.href = loginUrl;
+        return;
+    }
+
+    var cartCount = document.getElementById('cartCount');
+    if (cartCount) {
+        cartCount.textContent = parseInt(cartCount.textContent, 10) + mpQty;
+    }
+
     this.innerHTML = '<i class="fas fa-check"></i> Added to Cart!';
     this.style.background = 'linear-gradient(135deg,var(--green),#1a4a35)';
     var self = this;

@@ -12,6 +12,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'beranda'])
     ->name('user.beranda');
 
+Route::get('/card_details/{id}', [HomeController::class, 'cardDetails'])
+    ->name('user.card-details');
+
+Route::post('/add_to_cart/{id}', [HomeController::class, 'addToCart'])
+    ->middleware('auth')
+    ->name('user.add-to-cart');
+
 // Katalog photocard
 Route::get('/grup-card', [HomeController::class, 'grupCard'])
     ->name('user.grup-card');
@@ -46,5 +53,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::resource('card', CardController::class);
     Route::resource('grup', GrupController::class)->except('show');
 });
+
+Route::get('/show_cart', [HomeController::class, 'showCart']);
+
+Route::get('/remove_cart/{id}', [HomeController::class, 'removeCart']);
+
+Route::get('/cod', [HomeController::class, 'cod']);
+Route::get('/bank_transfer', [HomeController::class, 'bankTransfer']);
 
 require __DIR__.'/auth.php';
