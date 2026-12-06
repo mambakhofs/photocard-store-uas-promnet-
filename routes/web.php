@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CardController;
 use App\Http\Controllers\Admin\GrupController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +60,18 @@ Route::get('/show_cart', [HomeController::class, 'showCart']);
 Route::get('/remove_cart/{id}', [HomeController::class, 'removeCart']);
 
 Route::get('/cod', [HomeController::class, 'cod']);
-Route::get('/bank_transfer', [HomeController::class, 'bankTransfer']);
+
+Route::middleware('auth')->group(function () {
+    Route::post('/card', [PaymentController::class, 'payWithCard'])->name('card');
+    Route::get('/payment/finish', [PaymentController::class, 'finish'])->name('payment.finish');
+});
+
+// Webhook Midtrans tidak membutuhkan session auth user
+Route::post('/midtrans/callback', [PaymentController::class, 'callback'])->name('midtrans.callback');
+
+
+
+
+
 
 require __DIR__.'/auth.php';

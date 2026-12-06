@@ -7,6 +7,9 @@ use App\Models\Cart;
 use App\Models\User;
 use App\Models\Order;
 
+use Session;
+use Stripe;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -84,39 +87,8 @@ class HomeController extends Controller
         return redirect()->back();
     }
 
-    public function cod()
-    {
-        $user = Auth::user();
-        $user_id = $user->id;
+    
 
-        $data=Cart::where('user_id', '=',  $user_id)->get();
-        
-        foreach($data as $data)
-            {
-                $order = new Order();
-                $order->name=$data->name;
-                $order->email=$data->email;
-                $order->phone=$data->phone;
-                $order->alamat=$data->alamat;
 
-                $order->nama_member=$data->nama_member;
-                $order->quantity=$data->quantity;
-                $order->harga=$data->harga;
-                $order->image_url=$data->image_url;
-                $order->card_code=$data->card_code;
-                $order->user_id=$data->user_id;
 
-                $order->payment_status='COD';
-                $order->delivery_status='Processing';
-
-                $order->save();
-
-                $cart_id = $data->id;
-
-                $cart= Cart::find($cart_id);
-
-                $cart->delete();
-            }
-            return redirect()->back()->with('message', 'Pesanan berhasil dilakukan. Kami akan segera menghubungi kamu!');
-    }
 }
