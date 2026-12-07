@@ -102,19 +102,19 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#menu">
+                        <a class="nav-link" href="#card">
                             Card
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#testimonials">
+                        <a class="nav-link" href="#reviews">
                             Reviews
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#contact-section">
+                        <a class="nav-link" href="#contact">
                             Contact
                         </a>
                     </li>

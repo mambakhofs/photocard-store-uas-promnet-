@@ -17,6 +17,10 @@ return new class extends Migration
 
     public function down(): void
     {
-        //
+        if (Schema::hasColumn('card', 'supplier')) {
+            Schema::table('card', function (Blueprint $table) {
+                $table->dropColumn('supplier');
+            });
+        }
     }
 };

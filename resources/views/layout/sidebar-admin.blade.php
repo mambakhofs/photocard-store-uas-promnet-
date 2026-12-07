@@ -45,6 +45,24 @@
                     <span>Data Grup</span>
                     </a>
                 </li>
+
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('admin.supplier.index')}}"
+                    class="sidebar-menu-link {{ request()->routeIs('admin.supplier.*') ? 'active' : '' }}"
+                    id="menu-supplier" title="Data Supplier">
+                    <i class="bi bi-tags"></i>
+                    <span>Data Supplier</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('admin.order.index') }}"
+                    class="sidebar-menu-link {{ request()->routeIs('admin.order.*') ? 'active' : '' }}"
+                    id="menu-grup" title="Order">
+                    <i class="bi bi-tags"></i>
+                    <span>Order</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

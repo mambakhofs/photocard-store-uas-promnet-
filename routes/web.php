@@ -3,7 +3,9 @@
 use App\Http\Controllers\Admin\CardController;
 use App\Http\Controllers\Admin\GrupController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
@@ -50,8 +52,9 @@ Route::middleware('auth')->group(function () {
 // ===== POV ADMIN (wajib login DAN role admin) ===== //
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
- 
     Route::resource('card', CardController::class);
+    Route::resource('order', OrderController::class);
+    Route::resource('supplier', SupplierController::class);
     Route::resource('grup', GrupController::class)->except('show');
 });
 
@@ -59,7 +62,7 @@ Route::get('/show_cart', [HomeController::class, 'showCart']);
 
 Route::get('/remove_cart/{id}', [HomeController::class, 'removeCart']);
 
-Route::get('/cod', [HomeController::class, 'cod']);
+Route::post('/cod', [HomeController::class, 'cash_order'])->middleware('auth')->name('cod');
 
 Route::middleware('auth')->group(function () {
     Route::post('/card', [PaymentController::class, 'payWithCard'])->name('card');

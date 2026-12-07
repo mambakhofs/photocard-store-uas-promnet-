@@ -87,8 +87,32 @@ class HomeController extends Controller
         return redirect()->back();
     }
 
-    
+    public function cash_order()
+    {
+        $user = Auth::user();
+        $userid = $user->id;
+        $data = Cart::where('user_id', '=',  $userid)->get();
 
+        foreach ($data as $cartItem)
+        {
+            $order = new Order();
+            $order->name=$cartItem->name;
+            $order->email=$cartItem->email;
+            $order->phone=$cartItem->phone;
+            $order->alamat=$cartItem->alamat;
+            $order->user_id=$cartItem->user_id;
+            $order->nama_member=$cartItem->nama_member;
+            $order->quantity=$cartItem->quantity;
+            $order->harga=$cartItem->harga;
+            $order->image_url=$cartItem->image_url;
+            $order->card_code=$cartItem->card_code;
+            $order->payment_status='COD';
+            $order->delivery_status='Processing';
+            $order->save();
 
+            $cartItem->delete();
+        }
 
-}
+        return redirect()->back()->with('message', 'Pesanan Anda telah diterima. Terima Kasih sudah berbelanja di Binggo Card.');
+    }
+ }

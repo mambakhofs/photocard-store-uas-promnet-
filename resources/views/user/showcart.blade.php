@@ -282,7 +282,10 @@
 
         <div>
             <h1 style="font-size: 25px; padding-bottom: 15px;">Pembayaran</h1>
-            <a href="{{ url('cod') }}" class="btn btn-danger">COD</a>
+            <form action="{{ url('cod') }}" method="POST" class="d-inline">
+                @csrf
+                <button type="submit" class="btn btn-danger">COD</button>
+            </form>
 
             <form action="{{ url('card') }}" method="POST" class="d-inline">
                 @csrf

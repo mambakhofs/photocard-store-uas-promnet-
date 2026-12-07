@@ -1,7 +1,7 @@
 @extends('layout.admin')
  
 @section('title', 'Data Grup')
-@section('subtitle', 'Grup yang mengelompokkan buku perpustakaan')
+@section('subtitle', 'Grup yang mengelompokkan photocard')
  
 @section('content')
   @include('admin._alert')
@@ -36,13 +36,13 @@
                     <i class="bi bi-pencil"></i> Edit
                   </a>
                   <form action="{{ route('admin.grup.destroy', $item) }}" method="POST"
-                        onsubmit="return confirm('Grup ini punya {{ $item->card_count }} card. Semua cardnya ikut terhapus. Lanjutkan?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn-custom btn-custom-danger btn-custom-sm">
-                      <i class="bi bi-trash"></i> Hapus
-                    </button>
-                  </form>
+                      onsubmit="return confirm('Hapus Order ini?')">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn-custom btn-custom-danger btn-custom-sm">
+                    <i class="bi bi-trash"></i> Hapus
+                  </button>
+                </form>
                 </div>
               </td>
             </tr>

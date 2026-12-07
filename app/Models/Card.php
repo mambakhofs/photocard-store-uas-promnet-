@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Card extends Model
 {
@@ -21,6 +22,7 @@ class Card extends Model
         'gambar',
         'stok',
         'supplier',
+        'supplier_id'
     ];
 
     public function grup()
@@ -37,5 +39,10 @@ class Card extends Model
         return str_starts_with($this->gambar, 'course/')
             ? asset('assetsUser/img/' . $this->gambar)
             : asset('storage/' . $this->gambar);
+    }
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 }

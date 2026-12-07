@@ -15,7 +15,7 @@ class PaymentController extends Controller
     private function initMidtrans(): void
     {
         Config::$serverKey    = config('midtrans.server_key');
-        Config::$isProduction = (bool) config('midtrans.is_production');
+        Config::$isProduction = config('midtrans.is_production');
         Config::$isSanitized  = (bool) config('midtrans.is_sanitized');
         Config::$is3ds        = (bool) config('midtrans.is_3ds');
     }
@@ -61,10 +61,10 @@ class PaymentController extends Controller
         ];
 
         try {
-            // 1. Minta Payment Link ke Midtrans DULU
+            // 1. Minta Payment Link ke Midtrans dulu
             $paymentUrl = Snap::createTransaction($params)->redirect_url;
 
-            // 2. Jika Midtrans berhasil, baru simpan Order & hapus Cart
+            // 2. Jika link paymentMidtrans berhasil, baru simpan Order & hapus Cart
             DB::transaction(function () use ($user, $cartItems, $midtransOrderId, $kodeOrder) {
                 foreach ($cartItems as $item) {
                     Order::create([
@@ -81,7 +81,7 @@ class PaymentController extends Controller
                         'image_url'         => $item->image_url ?? null,
                         'card_code'         => $item->card_code ?? null,
                         'payment_status'    => 'Paid',
-                        'delivery_status'   => 'processing',
+                        'delivery_status'   => 'Processing',
                     ]);
                 }
 
@@ -115,8 +115,6 @@ class PaymentController extends Controller
 
         if ($status === 'capture' || $status === 'settlement') {
             $orders->update(['payment_status' => 'paid']);
-        } elseif ($status === 'pending') {
-            $orders->update(['payment_status' => 'pending']);
         } elseif (in_array($status, ['deny', 'cancel'], true)) {
             $orders->update(['payment_status' => 'failed']);
         } elseif ($status === 'expire') {

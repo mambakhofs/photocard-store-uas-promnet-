@@ -12,6 +12,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             GrupSeeder::class,
             CardSeeder::class,
+            UserSeeder::class,
+            SupplierSeeder::class,
         ]);
     }
 }
