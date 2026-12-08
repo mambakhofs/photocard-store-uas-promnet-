@@ -45,4 +45,43 @@ class Card extends Model
     {
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
+
+    public static function reduceStockByIdWithLock(int $id, int $quantity = 1): bool 
+    {
+        if ($quantity <= 0) {
+            return false;
+        }
+
+        $card = self::where('id', $id)
+        ->lockForUpdate()
+        ->first();
+
+            if (!$card) {
+                return false;
+            }
+
+            if ($card->stok < $quantity) {
+                return false;
+            }
+
+            $card->decrement('stok', $quantity);
+
+            return true;
+
+    }
+
+    public static function reduceStockByProductandNamaMember(int $id, string $nama_member, int $quantity = 1): bool
+    {
+        $nama_member = trim($nama_member);
+        if ($quantity <= 0 || $nama_member === '') {
+            return false;
+        }
+
+        $updated = self::whereKey($id)
+            ->where('nama_member', $nama_member)
+            ->where('stok', '>=', $quantity)
+            ->decrement('stok', $quantity);
+
+        return $updated > 0;
+    }
 }

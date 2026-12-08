@@ -38,7 +38,7 @@
                     <i class="bi bi-pencil"></i> Edit
                   </a>
                   <form action="{{ route('admin.supplier.destroy', $item) }}" method="POST"
-                      onsubmit="return confirm('Hapus Order ini?')">
+                      onsubmit="return confirm('Hapus Supplier ini?')">
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="btn-custom btn-custom-danger btn-custom-sm">

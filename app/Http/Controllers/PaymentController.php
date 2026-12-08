@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cart;
+use App\Models\Card;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,6 +41,19 @@ class PaymentController extends Controller
                 'quantity' => $qty,
                 'name'     => substr($item->nama_member, 0, 50),
             ];
+            foreach ($cartItems as $item) {
+
+            $card = Card::where('code', $item->card_code)->first();
+                if (!$card) {
+                    return redirect()->back()
+                        ->with('message', 'Produk tidak ditemukan: ' . $item->nama_member);
+                }
+
+                if ($card->stok < (int) $item->quantity) {
+                    return redirect()->back()
+                        ->with('message', 'Stok tidak mencukupi untuk: ' . $item->nama_member);
+                }
+            }
         }
 
         $this->initMidtrans();
@@ -67,9 +81,25 @@ class PaymentController extends Controller
             // 2. Jika link paymentMidtrans berhasil, baru simpan Order & hapus Cart
             DB::transaction(function () use ($user, $cartItems, $midtransOrderId, $kodeOrder) {
                 foreach ($cartItems as $item) {
+                $card = Card::where('code', $item->card_code)
+                     ->lockForUpdate()
+                    ->first();
+
+                if (!$card) {
+                    throw new \Exception('Produk tidak ditemukan: ' . $item->nama_member);
+                }
+                    
+                $stockReduced = Card::reduceStockByIdWithLock(
+                        $card->id,
+                        (int) $item->quantity
+                );
+
+                if (!$stockReduced) {
+                    throw new \Exception('Stok habis untuk: ' . $item->nama_member);
+                }
                     Order::create([
                         'midtrans_order_id' => $midtransOrderId,
-                        'kode_order'        => $kodeOrder,
+                        'kode_order'        => $kodeOrder . '-' . $item->id,
                         'name'              => $user->name,
                         'email'             => $user->email,
                         'phone'             => $user->phone ?? '081234567890',
@@ -109,16 +139,6 @@ class PaymentController extends Controller
         $orders = Order::where('midtrans_order_id', $request->order_id);
         if (! $orders->exists()) {
             return response()->json(['message' => 'Order not found'], 404);
-        }
-
-        $status = $request->transaction_status;
-
-        if ($status === 'capture' || $status === 'settlement') {
-            $orders->update(['payment_status' => 'paid']);
-        } elseif (in_array($status, ['deny', 'cancel'], true)) {
-            $orders->update(['payment_status' => 'failed']);
-        } elseif ($status === 'expire') {
-            $orders->update(['payment_status' => 'expired']);
         }
 
         return response()->json(['message' => 'OK']);

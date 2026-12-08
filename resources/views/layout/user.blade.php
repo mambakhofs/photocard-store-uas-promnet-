@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="{{ asset('assetsUser/css/animate.css') }}">
 
     <!-- Style -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('assetsUser/css/style.css') }}">
 
     @stack('styles')
@@ -131,9 +132,13 @@
                 <!-- SEARCH DAN ORDER -->
                 <div class="d-flex align-items-center gap-1 flex-wrap">
 
-                    <button id="navSearchBtn" title="Search">
+                <form action="{{ route('user.card-search') }}" method="GET" class="d-flex gap-2">
+                    <input type="text" name="search" value="{{ request('search') }}"
+                        class="form-control" placeholder="Cari nama card...">
+                    <button type="submit" class="nav-link nav-cta">
                         <i class="fas fa-search"></i>
                     </button>
+                </form>
 
                     <a href="#menu" class="nav-link nav-cta">
                         <i class="fas fa-shopping-bag me-1"></i>

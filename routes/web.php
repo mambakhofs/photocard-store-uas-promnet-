@@ -73,7 +73,7 @@ Route::middleware('auth')->group(function () {
 Route::post('/midtrans/callback', [PaymentController::class, 'callback'])->name('midtrans.callback');
 
 
-
+Route::get('/card_search', [HomeController::class, 'cardSearch'])->name('user.card-search');
 
 
 
