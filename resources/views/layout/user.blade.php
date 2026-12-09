@@ -178,7 +178,7 @@
                         @else
 
                             <span class="header-btn">
-                                Halo, {{ Str::before(Auth::user()->name, ' ') }}
+                                <a href="{{ route('profile.edit') }}">Halo, {{ Str::before(Auth::user()->name, ' ') }}</a>
                             </span>
 
                         @endif

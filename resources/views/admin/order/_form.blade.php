@@ -29,26 +29,6 @@
 </div>
 
 <div class="col-md-6">
-    <label for="phone" class="form-label">Phone</label>
-    <input type="text" id="phone" name="phone"
-           value="{{ old('phone', $order->phone) }}"
-           class="form-control @error('phone') is-invalid @enderror">
-    @error('phone')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
-
-<div class="col-md-6">
-    <label for="alamat" class="form-label">Alamat</label>
-    <input type="text" id="alamat" name="alamat"
-           value="{{ old('alamat', $order->alamat) }}"
-           class="form-control @error('alamat') is-invalid @enderror">
-    @error('alamat')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
-
-<div class="col-md-6">
     <label for="user_id" class="form-label">User ID</label>
     <input type="number" id="user_id" name="user_id"
            value="{{ old('user_id', $order->user_id) }}"

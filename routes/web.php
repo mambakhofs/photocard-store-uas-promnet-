@@ -38,10 +38,10 @@ Route::get('/dashboard', function () {
 // ===== PROFIL (semua yang sudah login) ===== //
 Route::middleware('auth')->group(function () {
 
-    Route::get('/profile', [ProfileController::class, 'edit'])
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
-    Route::patch('/profile', [ProfileController::class, 'update'])
+    Route::patch('/profile/update', [ProfileController::class, 'update'])
         ->name('profile.update');
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
@@ -74,7 +74,5 @@ Route::post('/midtrans/callback', [PaymentController::class, 'callback'])->name(
 
 
 Route::get('/card_search', [HomeController::class, 'cardSearch'])->name('user.card-search');
-
-
 
 require __DIR__.'/auth.php';

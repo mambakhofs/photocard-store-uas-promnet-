@@ -22,8 +22,6 @@
             <th>Kode Order</th>
             <th>Nama Customer</th>
             <th>Email</th>
-            <th>Phone</th>
-            <th>Alamat</th>
             <th>User ID</th>
             <th>Nama Member</th>
             <th>Quantity</th>
@@ -42,8 +40,6 @@
               <td class="table-product-name">{{ $item->kode_order }}</td>
               <td class="table-product-name">{{ $item->name }}</td>
               <td class="table-product-name">{{ $item->email }}</td>
-              <td class="table-product-name">{{ $item->phone }}</td>
-              <td class="table-product-name">{{ $item->alamat }}</td>
               <td class="table-product-name">{{ $item->user_id }}</td>
               <td class="table-product-name">{{ $item->nama_member }}</td>
               <td class="table-product-name">{{ $item->quantity }}</td>
