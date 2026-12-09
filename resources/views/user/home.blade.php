@@ -62,41 +62,38 @@
             <div class="row align-items-center g-5">
                <div class="col-lg-5" data-aos="fade-right">
                   <div class="astack">
-                     <div class="aexp"><span class="anum">12+</span><small>Years of<br/>Excellence</small></div>
-                     <div class="amain"><img src="{{asset('assetsUser/img/about1.jpg')}}" alt="Restaurant"/></div>
-                     <div class="asm"><img src="{{asset('assetsUser/img/about2.jpg')}}" alt=""/></div>
+                     <div class="aexp"><span class="anum">9+</span><small>Years of<br/>Excellence</small></div>
+                     <div class="amain"><img src="{{asset('assetsUser/img/category/photocards-photo.jpg')}}" alt="Restaurant"/></div>
+                     <div class="asm"><img src="{{asset('assetsUser/img/logo-hxh.jpg')}}" alt=""/></div>
                   </div>
                </div>
                <div class="col-lg-7" data-aos="fade-left">
                   <span class="slbl">Our Story</span>
-                  <h2 class="stitle text-start">We Invite You to Visit<br/>Our <span>Food Restaurant</span></h2>
+                  <h2 class="stitle text-start">We Invite You to Visit<br/>Our <span>Story</span></h2>
                   <div class="sline lft"></div>
-                  <p class="sdesc mb-4">Founded in 2012, Sarab began as a small corner joint with a big dream - to serve food that brings people together. Today we're proud to serve thousands of happy customers every week with the same passion that started it all.</p>
+                  <p class="sdesc mb-4">Founded in 2018, Binggo Card awalnya hanya dijual dari teman ke teman hingga owner mampu menjual sekiranya 10 kartu di setiap bulannya. Binggo Card mulai dikembangkan pada tahun 2020 hingga sekarang. Kami Siap melayani pelanggan dengan photocard yang tersedia <3 </p>
                   <div class="mb-4">
                      <div class="fti">
                         <div class="ftico r"><i class="fas fa-leaf"></i></div>
                         <div>
-                           <h6>100% Fresh Ingredients</h6>
-                           <p>We source locally and sustainably. Every ingredient is hand-picked daily for maximum freshness.</p>
+                           <h6>100% From Official Store</h6>
+                           <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic, aperiam pariatur dolorum nobis nam praesentium, odio, commodi modi in adipisci id quos quis. Tempore itaque sit illum optio iusto veniam?</p>
                         </div>
                      </div>
                      <div class="fti">
                         <div class="ftico y"><i class="fas fa-award"></i></div>
                         <div>
-                           <h6>Award-Winning Recipes</h6>
-                           <p>Our signature recipes have won national culinary awards 5 years in a row.</p>
+                           <h6>Trusted</h6>
+                           <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad explicabo vero accusantium hic exercitationem alias vel sint quasi saepe at, cumque doloribus dolor. Amet alias quidem eveniet dicta laboriosam reiciendis.</p>
                         </div>
                      </div>
                      <div class="fti">
                         <div class="ftico g"><i class="fas fa-shipping-fast"></i></div>
                         <div>
                            <h6>Lightning-Fast Delivery</h6>
-                           <p>Order online and get hot, fresh food at your door in under 25 minutes, guaranteed.</p>
+                           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium ut consequatur nostrum omnis, perspiciatis molestiae tempora eligendi explicabo officia perferendis eos libero accusantium voluptate amet molestias aliquid vitae modi dolorem.</p>
                         </div>
                      </div>
-                  </div>
-                  <a href="#menu" class="btn-red"><i class="fas fa-book-open"></i>View Full Menu</a>
-               </div>
             </div>
          </div>
       </section>
@@ -109,15 +106,6 @@
                <span class="slbl">What's Card?</span>
                <h2 class="stitle">Our Colection <span>Card</span></h2>
                <div class="sline"></div>
-            </div>
-            <!-- FIX 3 � filter buttons -->
-            <div class="text-center mb-4" data-aos="fade-up">
-               <button class="filtbtn active" data-f="all">All</button>
-               <button class="filtbtn" data-f="nct">NCT</button>
-               <button class="filtbtn" data-f="lngshot">LNGSHOT</button>
-               <button class="filtbtn" data-f="anime">ANIME</button>
-               <button class="filtbtn" data-f="donghua">DONGHUA</button>
-               <button class="filtbtn" data-f="thai">THAI</button>
             </div>
             <div class="row g-4" id="mgrid">
                @foreach($card as $cards)
@@ -466,3 +454,4 @@
 </html>
 
 @endsection
+

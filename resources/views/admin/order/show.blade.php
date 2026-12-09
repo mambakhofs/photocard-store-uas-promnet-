@@ -13,7 +13,7 @@
         <table class="table table-borderless" style="max-width: 560px;">
             <tr>
                 <th style="width: 160px;">Code</th>
-                <td>{{ $order->code }}</td>
+                <td>{{ $order->card_code }}</td>
             </tr>
             <tr>
                 <th>Nama</th>
@@ -22,14 +22,6 @@
             <tr>
                 <th>Email</th>
                 <td>{{ $order->email }}</td>
-            </tr>
-            <tr>
-                <th>Phone</th>
-                <td>{{ $order->phone }}</td>
-            </tr>
-            <tr>
-                <th>Alamat</th>
-                <td>{{ $order->alamat }}</td>
             </tr>
             <tr>
                 <th>User ID</th>
@@ -80,3 +72,7 @@
         </div>
     </div>
 @endsection
+
+
+
+http://127.0.0.1:8000/admin/grup/3/edit atau https://easiest-clutch-florist.ngrok-free.dev/admin/grup/3/edit
