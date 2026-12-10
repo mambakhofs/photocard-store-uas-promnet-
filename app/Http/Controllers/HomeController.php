@@ -57,8 +57,6 @@ class HomeController extends Controller
         $cart = new Cart();
         $cart->name = $user->name;
         $cart->email = $user->email;
-        $cart->phone = $request->phone;
-        $cart->alamat = $request->alamat;
         $cart->nama_member = $card->nama_member;
         $cart->quantity = $validated['quantity'];
         $cart->harga = $card->harga;
@@ -122,10 +120,9 @@ class HomeController extends Controller
                     }
 
                     $order = new Order();
+                    $order->kode_order = 'COD-' . now()->format('YmdHis') . '-' . $cartItem->id;
                     $order->name = $cartItem->name;
                     $order->email = $cartItem->email;
-                    $order->phone = $cartItem->phone;
-                    $order->alamat = $cartItem->alamat;
                     $order->user_id = $user->id;
                     $order->nama_member = $cartItem->nama_member;
                     $order->quantity = $cartItem->quantity;
