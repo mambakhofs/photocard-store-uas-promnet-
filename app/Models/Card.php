@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Card extends Model
 {
-    use HasFactory;
+    use HasFactory; //membuat data palsu dri factory
 
     protected $table = 'card';
 
@@ -25,28 +25,24 @@ class Card extends Model
         'supplier_id'
     ];
 
-    public function grup()
+    public function grup(): BelongsTo //data grup dimiliki oleh model grup
     {
-        return $this->belongsTo(Grup::class);
+        return $this->belongsTo(Grup::class, 'grup_id');
     }
 
-    public function getGambarUrlAttribute(): string
+    public function getGambarUrlAttribute(): string //untuk menyimpan gambar di storage
     {
-        if (! $this->gambar) {
-            return asset('assetsUser/img/cards/1.jpg');
-        }
-
-        return str_starts_with($this->gambar, 'course/')
-            ? asset('assetsUser/img/' . $this->gambar)
-            : asset('storage/' . $this->gambar);
+        return $this->gambar
+            ? asset('storage/' . $this->gambar)
+            : asset('assetsUser/img/cards/1.jpg');
     }
 
-    public function supplier(): BelongsTo
+    public function supplier(): BelongsTo //data supplier dimiliki oleh model supplier
     {
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 
-    public static function reduceStockByIdWithLock(int $id, int $quantity = 1): bool 
+    public static function reduceStockByIdWithLock(int $id, int $quantity = 1): bool  //untuk mengurangi stok berdasarkan id dan stok di lock sblm user selesai payment 
     {
         if ($quantity <= 0) {
             return false;
@@ -57,22 +53,22 @@ class Card extends Model
         ->first();
 
             if (!$card) {
-                return false;
+                return false; //memeriksa card
             }
 
             if ($card->stok < $quantity) {
                 return false;
             }
 
-            $card->decrement('stok', $quantity);
+            $card->decrement('stok', $quantity); //mengurangi stok 
 
             return true;
 
     }
 
-    public static function reduceStockByProductandNamaMember(int $id, string $nama_member, int $quantity = 1): bool
+    public static function reduceStockByProductandNamaMember(int $id, string $nama_member, int $quantity = 1): bool //untuk mengurangi stok berdasarkan id dan nama member
     {
-        $nama_member = trim($nama_member);
+        
         if ($quantity <= 0 || $nama_member === '') {
             return false;
         }

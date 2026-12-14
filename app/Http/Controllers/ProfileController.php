@@ -28,6 +28,7 @@ class ProfileController extends Controller
     {
         $request->user()->fill($request->validated());
 
+        //mengecek kolom email sudah berubah 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
         }
@@ -42,6 +43,7 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        //password wajib diisi dan cocok dgn current pass
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
@@ -51,7 +53,8 @@ class ProfileController extends Controller
         Auth::logout();
 
         $user->delete();
-
+        
+        //menghapus data session lama dan mengganti token baru pada csrf
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

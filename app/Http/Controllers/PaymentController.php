@@ -39,10 +39,8 @@ class PaymentController extends Controller
                 'id'       => (string) $item->id,
                 'price'    => $harga,
                 'quantity' => $qty,
-                'name'     => substr($item->nama_member, 0, 50),
+                'name'     => $item->nama_member,
             ];
-            foreach ($cartItems as $item) {
-
             $card = Card::where('code', $item->card_code)->first();
                 if (!$card) {
                     return redirect()->back()
@@ -54,8 +52,8 @@ class PaymentController extends Controller
                         ->with('message', 'Stok tidak mencukupi untuk: ' . $item->nama_member);
                 }
             }
-        }
 
+        //membuat detail transaksi pada midtrans 
         $this->initMidtrans();
 
         $params = [
@@ -66,7 +64,6 @@ class PaymentController extends Controller
             'customer_details' => [
                 'first_name' => $user->name,
                 'email'      => $user->email,
-                'phone'      => $user->phone ?? '081234567890',
             ],
             'item_details' => $itemDetails,
             'callbacks'    => [
@@ -78,11 +75,13 @@ class PaymentController extends Controller
             // 1. Minta Payment Link ke Midtrans dulu
             $paymentUrl = Snap::createTransaction($params)->redirect_url;
 
-            // 2. Jika link paymentMidtrans berhasil, baru simpan Order & hapus Cart
+            // 2. Jika link paymentMidtrans berhasil orderan akan masuk ke database dan hapus Cart
             DB::transaction(function () use ($user, $cartItems, $midtransOrderId, $kodeOrder) {
                 foreach ($cartItems as $item) {
+                    //mengunci orderan berupa kode card agar tdk terjadi perebutan barang. 
+                    //kode card akan dikunci sehingga user berhasil payment
                 $card = Card::where('code', $item->card_code)
-                     ->lockForUpdate()
+                    ->lockForUpdate()
                     ->first();
 
                 if (!$card) {
@@ -91,7 +90,7 @@ class PaymentController extends Controller
                     
                 $stockReduced = Card::reduceStockByIdWithLock(
                         $card->id,
-                        (int) $item->quantity
+                        $item->quantity
                 );
 
                 if (!$stockReduced) {
@@ -102,14 +101,12 @@ class PaymentController extends Controller
                         'kode_order'        => $kodeOrder . '-' . $item->id,
                         'name'              => $user->name,
                         'email'             => $user->email,
-                        'phone'             => $user->phone ?? '081234567890',
-                        'alamat'            => $user->address ?? $user->alamat ?? '-',
                         'user_id'           => $user->id,
                         'nama_member'       => $item->nama_member,
-                        'quantity'          => (int) $item->quantity,
-                        'harga'             => (int) $item->harga,
-                        'image_url'         => $item->image_url ?? null,
-                        'card_code'         => $item->card_code ?? null,
+                        'quantity'          => $item->quantity,
+                        'harga'             => $item->harga,
+                        'image_url'         => $item->image_url,
+                        'card_code'         => $item->card_code,
                         'payment_status'    => 'Paid',
                         'delivery_status'   => 'Processing',
                     ]);
@@ -118,24 +115,29 @@ class PaymentController extends Controller
                 Cart::where('user_id', $user->id)->delete();
             });
 
+            //jika gagal pembayaran di midtrans 
             return redirect()->away($paymentUrl);
         } catch (\Exception $e) {
             return redirect()->back()->with('message', 'Gagal membuat pembayaran Midtrans: ' . $e->getMessage());
         }
     }
 
+    //laravel menerima notifikasi dari midtrans dan akan diarahkan ke halaman midtrans 
     public function callback(Request $request)
     {
+        //keamanan
         $serverKey = config('midtrans.server_key');
         $hashed = hash(
             'sha512',
             $request->order_id . $request->status_code . $request->gross_amount . $serverKey
         );
 
+        //membandingkan hash dengan signature key
         if ($hashed !== $request->signature_key) {
             return response()->json(['message' => 'Invalid signature'], 403);
         }
 
+        //kalau orderan tdk ditemukan berdasarkan id order midtrans 
         $orders = Order::where('midtrans_order_id', $request->order_id);
         if (! $orders->exists()) {
             return response()->json(['message' => 'Order not found'], 404);
@@ -147,6 +149,6 @@ class PaymentController extends Controller
     public function finish(Request $request)
     {
         return redirect()->route('user.beranda')
-            ->with('message', 'Pembayaran diproses. Silakan cek status pesanan Anda.');
+            ->with('message', 'Pembayaran berhasil. Terima kasih sudah belanja di Binggo Card!');
     }
 }

@@ -7,8 +7,6 @@
     <div class="text-start">
         <h4 class="mb-3">{{ $order->order_code }}</h4>
  
-    <img src="{{ $order->gambar_url }}" alt="Gambar {{ $order->nama_member }}"
-        class="img-thumbnail mb-3" style="max-height: 220px;">
 
         <table class="table table-borderless" style="max-width: 560px;">
             <tr>
@@ -73,6 +71,3 @@
     </div>
 @endsection
 
-
-
-http://127.0.0.1:8000/admin/grup/3/edit atau https://easiest-clutch-florist.ngrok-free.dev/admin/grup/3/edit

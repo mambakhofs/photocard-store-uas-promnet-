@@ -15,8 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('name')->nullable();
             $table->string('email')->nullable();
-            $table->string('phone')->nullable();
-            $table->string('alamat')->nullable();
             $table->string('nama_member')->nullable();
             $table->string('quantity')->nullable();
             $table->string('harga')->nullable();

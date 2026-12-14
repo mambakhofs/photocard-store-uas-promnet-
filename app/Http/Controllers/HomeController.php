@@ -74,7 +74,7 @@ class HomeController extends Controller
         if(Auth::id())
         {
             $id = Auth::user()->id;
-            $cart= Cart::where('user_id', '=',  $id)->get();
+            $cart= Cart::where('user_id', '=',  $id)->get(); //mengambil data keranjang yang punya user_id sama dengan id yang sedang login
             return view('user.showcart', compact('cart'));
         }
         else
@@ -104,13 +104,14 @@ class HomeController extends Controller
         try {
             DB::transaction(function () use ($user, $cartItems) {
                 foreach ($cartItems as $cartItem) {
+                    //mencari code yg ada di card dan mencocokkan dgn card_code di cartItems
                     $card = Card::where('code', $cartItem->card_code)->first();
 
                     if (! $card) {
-                        throw new \RuntimeException('Produk tidak ditemukan.');
+                        throw new \RuntimeException('Produk tidak ditemukan.'); //kalau code dengan card_code tdk cocok
                     }
 
-                    $stockReduced = Card::reduceStockByIdWithLock(
+                    $stockReduced = Card::reduceStockByIdWithLock( //untuk pengurangan stok card 
                         $card->id,
                         $cartItem->quantity
                     );

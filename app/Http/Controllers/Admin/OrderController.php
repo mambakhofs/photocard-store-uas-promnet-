@@ -12,19 +12,11 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         $orders = Order::query()
-            ->when($request->q, fn ($query, $cari) => $query->where('kode_order', 'like', "%{$cari}%")->orWhere('name', 'like', "%{$cari}%")->orwhere('user_id','like',"%{$cari}%"))
+            ->when($request->q, fn ($query, $cari) => $query->where('kode_order', 'like', "%{$cari}%")->orWhere('nama_member', 'like', "%{$cari}%")->orwhere('user_id','like',"%{$cari}%"))
             ->latest()
-            ->paginate(10)
-            ->withQueryString();
+            ->paginate(10);
  
         return view('admin.order.index', compact('orders'));
-    }
- 
-    public function create()
-    {
-        $order = new Order();
-    
-        return view('admin.order.create', compact('order'));
     }
  
     public function store(Request $request)

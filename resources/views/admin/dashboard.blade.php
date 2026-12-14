@@ -40,7 +40,7 @@
 <div class="card card-custom card-hover-shadow h-100">
 <div class="card-body d-flex align-items-center justify-content-between">
 <div>
-<h6 class="card-title">Penjualan Hari Ini</h6>
+<h6 class="card-title">Kategori tersedia</h6>
 <h3 class="card-value">{{ $totalGrup }}</h3>
 </div>
 <i class="bi bi-clock-history card-icon text-warning"></i>

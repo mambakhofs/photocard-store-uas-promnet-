@@ -45,11 +45,11 @@
                             <td>{{ $card->firstItem() + $loop->index }}</td>
                             <td>{{ $item->code }}</td>
                             <td class="table-product-name">{{ $item->nama_member }}</td>
-                            <td>{{ $item->grup->nama_grup ?? '-' }}</td>
+                            <td>{{ $item->grup->nama_grup }}</td>
                             <td>{{ $item->album_era }}</td>
-                            <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
+                            <td>Rp {{ $item->harga }}</td>
                             <td>{{ $item->stok }}</td>
-                            <td>{{ $item->supplier ?: '-' }}</td>
+                            <td>{{ $item->supplier }}</td>
                             <td>
                                 @if ($item->stok > 0)
                                     <span class="badge-table success">Tersedia</span>

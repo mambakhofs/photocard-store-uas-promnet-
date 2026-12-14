@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
 
     ->withMiddleware(function (Middleware $middleware) {
+    //untuk mengizinkan callback midtrans masuk ke laravel
     $middleware->validateCsrfTokens(except: [
         'midtrans/callback',
     ]);

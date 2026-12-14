@@ -20,18 +20,18 @@
 
     <div class="row g-3 mb-4">
     <div class="col-md-6">
-        <label for="nama_grup" class="form-label">Grup</label>
-        <select id="nama_grup" name="nama_grup"
-                class="form-select @error('nama_grup') is-invalid @enderror">
+        <label for="grup_id" class="form-label">Grup</label>
+        <select id="grup_id" name="grup_id"
+                class="form-select @error('grup_id') is-invalid @enderror">
             <option value="">-- Pilih grup --</option>
             @foreach ($grup as $item)
                 <option value="{{ $item->id }}"
-                    @selected(old('nama_grup', $card->nama_grup) == $item->id)>
+                    @selected(old('grup_id', $card->grup_id) == $item->id)>
                     {{ $item->nama_grup }}
                 </option>
             @endforeach
         </select>
-        @error('nama_grup')
+        @error('grup_id')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
@@ -65,22 +65,25 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+
+    <div class="row g-3 mb-4">
     <div class="col-md-6">
-    <label for="supplier" class="form-label">Supplier</label>
-    <select id="supplier" name="supplier"
-            class="form-select @error('supplier') is-invalid @enderror">
-        <option value="">-- Pilih supplier --</option>
-        @foreach ($supplier as $item)
-            <option value="{{ $item }}"
-                @selected(old('supplier', $card->supplier ?? '') == $item)>
-                {{ $item }}
-            </option>
-        @endforeach
+        <label for="supplier_id" class="form-label">Supplier</label>
+        <select id="supplier_id" name="supplier_id"
+                class="form-select @error('supplier_id') is-invalid @enderror">
+            <option value="">-- Pilih Supplier --</option>
+            @foreach ($supplier as $item)
+                <option value="{{ $item->id }}"
+                    @selected(old('supplier_id', $card->supplier_id) == $item->id)>
+                    {{ $item->nama_supplier }}
+                </option>
+            @endforeach
         </select>
-        @error('supplier')
+        @error('supplier_id')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+
  <div class="col-md-6">
         <label for="gambar" class="form-label">Gambar</label>
         <input type="file" id="gambar" name="gambar" accept="image/png,image/jpeg"

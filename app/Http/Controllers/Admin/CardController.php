@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Card;
+use App\Models\Supplier;
 use App\Models\Grup;
 
 class CardController extends Controller
@@ -15,8 +16,7 @@ class CardController extends Controller
         $card = Card::with('grup')
             ->when($request->q, fn ($query, $cari) => $query->where('nama_member', 'like', "%{$cari}%")->orWhere('supplier', 'like', "%{$cari}%"))
             ->orderBy('nama_member')
-            ->paginate(10)
-            ->withQueryString();
+            ->paginate(10);
     
         return view('admin.data-card', compact('card'));
     }
@@ -26,7 +26,7 @@ class CardController extends Controller
     {
         $grup = Grup::orderBy('nama_grup')->get();
         $card = new Card();
-        $supplier = ['Ktown4u', 'Weverse Shop', 'Makestar', 'Withmuu', 'Soundwave'];
+        $supplier = Supplier::orderBy('nama_supplier')->get();
     
         return view('admin.card.create', compact('grup', 'card', 'supplier'));
     }
@@ -47,15 +47,15 @@ class CardController extends Controller
 
     private function validasi(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
+            'grup_id'     => 'required|exists:grup,id',
             'code'        => 'required|string|max:50',
             'nama_member' => 'required|string|max:100',
-            'nama_grup'   => 'required|string|max:100',
             'album_era'   => 'required|string|max:150',
             'harga'       => 'required|integer|min:0',
             'gambar'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'stok'        => 'required|integer|min:0',
-            'supplier'    => 'nullable|string|max:100',
+            'supplier_id' => 'nullable|exists:suppliers,id',
         ], [
             'string'   => ':attribute harus berupa teks.',
             'integer'  => ':attribute harus berupa angka bulat.',
@@ -65,15 +65,20 @@ class CardController extends Controller
             'mimes'    => 'Format :attribute harus jpg, jpeg, png, atau webp.',
             'exists'   => ':attribute yang dipilih tidak valid.',
         ], [
+            'grup_id'     => 'Grup',
             'code'        => 'Code',
             'nama_member' => 'Nama member',
-            'nama_grup'   => 'Grup',
             'album_era'   => 'Album / Era',
             'harga'       => 'Harga',
             'gambar'      => 'Gambar',
             'stok'        => 'Stok',
-            'supplier'    => 'Supplier',
+            'supplier_id' => 'Supplier',
         ]);
+
+        $data['nama_grup'] = Grup::find($data['grup_id'])->nama_grup;
+        $data['supplier'] = Supplier::find($data['supplier_id'])->nama_supplier;
+
+        return $data;
     }
 
     public function show(Card $card)
@@ -84,7 +89,7 @@ class CardController extends Controller
     public function edit(Card $card)
     {
         $grup = Grup::orderBy('nama_grup')->get();
-        $supplier = ['Ktown4u', 'Weverse Shop', 'Makestar', 'Withmuu', 'Soundwave'];
+        $supplier = Supplier::orderBy('nama_supplier')->get();
 
         return view('admin.card.edit', compact('card', 'grup', 'supplier'));
     }
@@ -117,7 +122,7 @@ class CardController extends Controller
 
     private function hapusGambar(Card $card): void
     {
-        // Hanya hapus gambar hasil upload
+        // mengedit atau menghapus gambar pada public
         if ($card->gambar && ! str_starts_with($card->gambar, 'cards/')) {
             Storage::disk('public')->delete($card->gambar);
         }

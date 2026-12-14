@@ -5,8 +5,15 @@
  
 @section('content')
   @include('admin._alert')
- 
-  <div class="d-flex justify-content-end mb-3">
+
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <form action="{{ route('admin.supplier.index') }}" method="GET" class="d-flex gap-2">
+        <input type="text" name="q" value="{{ request('q') }}"
+            class="form-control" placeholder="Cari nama supplier...">
+        <button type="submit" class="btn-custom btn-custom-primary">
+        <i class="bi bi-search"></i> Cari
+        </button>
+    </form> <br>
     <a href="{{ route('admin.supplier.create') }}" class="btn-custom btn-custom-primary">
       <i class="bi bi-plus-lg"></i> Tambah Supplier
     </a>

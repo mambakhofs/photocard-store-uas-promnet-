@@ -13,15 +13,10 @@ class SupplierController extends Controller
     {
         $supplier = Supplier::query()
             ->withCount('cards')
-            ->when($request->q, function ($query, $cari) {
-                $query->where(function ($q) use ($cari) {
-                    $q->where('nama_supplier', 'like', "%{$cari}%")
-                        ->orWhere('email', 'like', "%{$cari}%");
-                });
-            })
+            ->when($request->q, fn ($query, $cari) => $query->where('nama_supplier', 'like', "%{$cari}%")
+            ->orWhere('email', 'like', "%{$cari}%"))
             ->orderBy('nama_supplier')
-            ->paginate(5)
-            ->withQueryString();
+            ->paginate(5);
 
         return view('admin.supplier.index', compact('supplier'));
     }
@@ -62,14 +57,13 @@ class SupplierController extends Controller
             ->with('success', 'Supplier "' . $supplier->nama_supplier . '" berhasil dihapus.');
     }
 
-    private function validasi(Request $request, ?int $ignoreId = null): array
+    private function validasi(Request $request): array
     {
         return $request->validate([
             'nama_supplier' => [
                 'required',
                 'string',
                 'max:150',
-                Rule::unique('suppliers', 'nama_supplier')->ignore($ignoreId),
             ],
             'email'  => 'nullable|email|max:150',
             'alamat' => 'nullable|string|max:500',

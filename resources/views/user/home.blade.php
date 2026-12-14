@@ -112,15 +112,14 @@
                <!-- CARD 1: NCT -->
                <div class="col-sm-6 col-lg-4 mwrap" data-c="burgers" data-aos="fade-up">
                   <div class="mcard"
-                     data-img="{{asset ('assetUser/img/cards/Taeyong_Shalala.jpg')}}"
+                     data-img="{{$cards->gambar_url}}"
                      data-title="NCT">
                      <div class="mimg">
                         <img src="{{$cards->gambar_url}}" alt="{{$cards->nama_member}}"/>
                         <div class="mbdg hot"><i class="fas fa-star"></i> Hot</div>
                         <div class="mhrt"><i class="far fa-heart"></i></div>
                      </div>
-                     <div class="mbody">
-                        <div class="mcat">{{$cards -> nama_grup}}</div>
+                     <div class="mbody">         
                         <div class="mtit">{{$cards -> nama_member}}</div>
                         <div class="mfoot">
                            <div>
@@ -135,11 +134,9 @@
                   </div>
                </div>
                @endforeach
-
-               {{ $card->links('pagination::bootstrap-5') }}
-            </div>
-            <!-- end #mgrid -->
-            <div class="text-center mt-5"><a href="#" class="btn-red"><i class="fas fa-th-large"></i>View Full Menu</a></div>
+               <div class="col-12 d-flex justify-content-center">
+                  {{ $card->links('pagination::bootstrap-5') }}
+               </div>
          </div>
       </section>
       <!-- ============================================================
