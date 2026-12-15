@@ -31,7 +31,7 @@ class CardController extends Controller
         return view('admin.card.create', compact('grup', 'card', 'supplier'));
     }
  
-    public function store(Request $request)
+    public function store(Request $request)  //proses menyimpan data baru ke database 
     {
         $data = $this->validasi($request);
     
